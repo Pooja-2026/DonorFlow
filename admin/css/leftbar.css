@@ -1,0 +1,106 @@
+/* leftbar.css */
+:root {
+    --primary-color: #139D3E;
+    --secondary-color: #47A3EA;
+    --light-color: #4f9d13;
+    --dark-color: #2A2A2A;
+    --success-color: #27ae60;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+.ts-sidebar {
+    background: var(--dark-color);
+    width: 250px;
+    position: fixed;
+    left: 0;
+    top: 60px;
+    bottom: 0;
+    overflow-y: auto;
+    transition: var(--transition);
+}
+
+.ts-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.ts-sidebar::-webkit-scrollbar-track {
+    background: var(--dark-color);
+}
+
+.ts-sidebar::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+.ts-sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ts-label {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ts-sidebar-menu li {
+    position: relative;
+}
+
+.ts-sidebar-menu li a {
+    padding: 0.8rem 1rem;
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.ts-sidebar-menu li a i {
+    margin-right: 0.8rem;
+    width: 20px;
+    text-align: center;
+}
+
+.ts-sidebar-menu li a:hover,
+.ts-sidebar-menu li.active > a {
+    background: var(--primary-color);
+    color: #fff;
+}
+
+.ts-sidebar-menu li ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: rgba(19, 157, 62, 0.1);
+    display: none;
+}
+
+.ts-sidebar-menu li.active ul {
+    display: block;
+}
+
+.ts-sidebar-menu li ul li a {
+    padding-left: 3rem;
+    font-size: 0.85rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .ts-sidebar {
+        transform: translateX(-250px);
+    }
+    
+    .ts-sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .content-wrapper {
+        margin-left: 0 !important;
+    }
+}
